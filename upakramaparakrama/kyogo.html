@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二つの版の校合 — Upakramaparākrama 対訳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+</style>
+
+<style>
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="index.html">一覧</a></li>
+    <li><a href="#about">二つの版</a></li>
+    <li><a href="#imi">意味に関わる訂正</a></li>
+    <li><a href="#tsuzuri">綴りの訂正</a></li>
+    <li><a href="#nokoshi">残した違い</a></li>
+    <li><a href="#ibun">脚注の異読</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <p class="eyebrow">校合表</p>
+  <h1>二つの版の校合</h1>
+  <p class="sub">2007年ハイデラバード版と1973年ヴァーラーナシー版</p>
+  <p>『ウパクラマ・パラークラマ』の本文を、もう一つの校訂本と最初から最後まで突き合わせた結果です。本文の大きな欠落は、どちらの版にも見つかりませんでした。違いを調べて、本文を45か所直しました。</p>
+</header>
+
+<main>
+<section id="about" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">二つの版</h2></div>
+  <dl class="facts">
+    <div><dt>2007年版</dt><dd>P. Sri Ramachandrudu 編、ハイデラバード<br><small>このサイトの本文のもと。pp.385–450</small></dd></div>
+    <div><dt>1973年版</dt><dd>A. Subrahmanya Sastri 編、ヴァーラーナシー（バナーラス・ヒンドゥー大学）<br><small>本文は pp.1–73。脚注に異読があり、巻末に正誤表が付く</small></dd></div>
+  </dl>
+  <p>本文中の小見出しは、1973年版にもほぼ同じ形で見られます。共通の誤植もあるので、2007年版は1973年版をもとにしている可能性が高いと考えられます。</p>
+  <p>突き合わせに使ったのは、どちらも画像から文字を読み取ったデータ（OCR）です。文字の読み取り違いと見られるものは、表に入れていません。確かな読みは、本の紙面で確かめてください。</p>
+</section>
+
+<section id="imi" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">意味に関わる訂正（24か所）</h2></div>
+  <p>語が抜けていたり、否定が逆になっていたりした箇所です。和訳にも影響するものは、和訳も直しました。</p>
+  <div class="tbl min"><table><thead><tr><th>段</th><th>直す前</th><th>直した後</th><th>理由</th></tr></thead><tbody>
+  <tr id="k12"><td><a href="part2.html#u12">第2部 389</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">लुटोरनद्यतनाद्यतन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">लुङ्लुटोरनद्यतनाद्यतन</span></td><td>過去と未来の二つの語尾を言う箇所で、過去のルン（लुङ्）が落ちていた。両方を挙げてはじめて「過去・未来」と対応する</td></tr>
+  <tr id="k15"><td><a href="part2.html#u15">第2部 391</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पूर्वाबाधेनानुपपत्तेः</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पूर्वाबाधेनानुत्पत्तेः</span></td><td>「成り立たない」ではなく「生じない」。直後の「打ち消してはじめて生じる」と対になる</td></tr>
+  <tr id="k17"><td><a href="part2.html#u17">第2部 391</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">बहुबाधस्य न्याय्यत्वादिति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">बहुबाधस्यान्याय्यत्वादिति</span></td><td>「多くを打ち消すのは正当」では意味が逆。1973年版の「不当」が正しい。和訳は以前から文意によって「不当」としていた</td></tr>
+  <tr id="k19"><td><a href="part2.html#u19">第2部 392–393</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">नतूपक्रमाप्राबल्येन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">नतूपक्रमप्राबल्येन</span></td><td>「冒頭が強くないこと」ではなく「冒頭が強いこと」。1973年版も本文は同じ誤植だが、正誤表で直している</td></tr>
+  <tr id="k37"><td><a href="part3.html#u37">第3部 401</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">इति, ततो वेदधर्मत्वनिर्णय इति युक्तम्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">इति, ततो वेदधर्मत्वनिर्णय इति न युक्तम्</span></td><td>否定の「न」が落ちていた。次の段が「繰り返しによる決定も〔正しく〕ない」と続くので、ここも否定でなければならない</td></tr>
+  <tr id="k44"><td><a href="part3.html#u44">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निवेशौषधार्तवृत्ति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निवेशौषधार्थवृत्ति</span></td><td>「苦しむ者」ではなく「薬のため」</td></tr>
+  <tr id="k45"><td><a href="part3.html#u45">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">स्थानरूपस्य बोधाद</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">स्थानरूपस्य बाधाद</span></td><td>「理解」ではなく「打ち消し」。文が位置より強いという原則を言う箇所</td></tr>
+  <tr id="k55"><td><a href="part4.html#u55">第4部 409–411</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तथा च विशेषे पर्यवसानमित्यपेक्षायां च यद्यपेक्षितो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तथा च क्व विशेषे पर्यवसानमित्यपेक्षायां स यद्यपेक्षितो</span></td><td>疑問詞「どの」（क्व）が落ちていた</td></tr>
+  <tr id="k58"><td><a href="part4.html#u58">第4部 411</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संकोचेऽपि नातिदेशेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संकोचोऽपि नातिदेशेन</span></td><td>「狭め」が「させられた」の主語になる</td></tr>
+  <tr id="k63"><td><a href="part5.html#u63">第5部 413–414</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहाराप्राबल्यशंका</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहारप्राबल्यशंका</span></td><td>退けられるのは「結びが強い」という疑い。和訳は以前からこの意味</td></tr>
+  <tr id="k64"><td><a href="part5.html#u64">第5部 414</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">समर्थनार्थवादेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">समर्थेनार्थवादेन</span></td><td>「確定できる釈義によって」。和訳は以前からこの意味</td></tr>
+  <tr id="k66"><td><a href="part5.html#u66">第5部 415–417</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तद्भावयति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तद्द्रावयति</span></td><td>「追い払う」。ルドラの語源説明（ru-dra）に合う。和訳は以前からこの意味</td></tr>
+  <tr><td><a href="part5.html#u66">第5部 415–417</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">यजमानादेर्घोणदारण</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">यजमानदैर्घ्येण दारण</span></td><td>これまで意味不明としていた「घोण」（鼻）は、「背の高さによって」（दैर्घ्येण）の誤植だった。1973年版の正誤表による</td></tr>
+  <tr><td><a href="part5.html#u66">第5部 415–417</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वैद्यके धातुसाम्यो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">लौकिके धातुसाम्यो</span></td><td>両版の本文は「वैदिके」（ヴェーダでは）で意味が通らない。推定で「医学では」としていたが、1973年版の正誤表に従い「世俗では」とした</td></tr>
+  <tr id="k69"><td><a href="part5.html#u69">第5部 419</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">क्रतुवैकल्पदोषः</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">क्रतुवैकल्यदोषः</span></td><td>「選択」ではなく「欠損」。和訳は以前からこの意味</td></tr>
+  <tr id="k84"><td><a href="part6.html#u84">第6部 425</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मंत्रार्पितस्याग्रहणम् तत्सत्त्वान्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मंत्रार्पितस्याग्रहणम्, द्रव्यविषये तत्सत्त्वान्</span></td><td>「物については」の語が、2007年版では次の段に紛れ込んでいた</td></tr>
+  <tr id="k85"><td><a href="part6.html#u85">第6部 425–426</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषाकांक्षाया द्रव्यविषये इव</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषाकांक्षाया इव</span></td><td>紛れ込んでいた「物については」を前の段に戻した</td></tr>
+  <tr id="k87"><td><a href="part6.html#u87">第6部 426–427</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहाराप्राबल्यस्य</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहारप्राबल्यस्य</span></td><td>小見出し。「結びが強いこと」が正しい。和訳は以前からこの意味</td></tr>
+  <tr id="k103"><td><a href="part8.html#u103">第8部 433</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">त्यनुवादमात्रं; &#x27;षड्विंशतिरित्येव ब्रूयादि&#x27;ति वचनं तु प्राकृत</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">त्यनुवादमात्रं &#x27;षड्विंशतिरित्येव ब्रूयादि&#x27;ति वचनम्, न तु प्राकृत</span></td><td>否定の「न」が落ちていた。これで文の構造がはっきりし、補いなしに読める</td></tr>
+  <tr id="k105"><td><a href="part8.html#u105">第8部 435</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वशीकरणसमर्थत्वेन निंद्यत</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वशीकरणासमर्थत्वेन निंद्यत</span></td><td>「力がある」として非難されるのでは意味が逆。和訳は以前から「力がない」としていた</td></tr>
+  <tr id="k112"><td><a href="part8.html#u112">第8部 437</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तं चेयुर्यदिद</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तं चेद्ब्रूयुर्यदिद</span></td><td>「もし彼らが言うなら」。ウパニシャッドの本文とも一致する</td></tr>
+  <tr id="k117"><td><a href="part9.html#u117">第9部 441</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्राधान्यसिद्धेः</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्राधान्यासिद्धेः</span></td><td>「成り立つ」では意味が逆。和訳は以前から「成り立たない」としていた</td></tr>
+  <tr id="k123"><td><a href="part9.html#u123">第9部 443–445</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">यत्पदस्य चरितार्थता नास्ति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">यत्पदस्य क्व चरितार्थतास्तु</span></td><td>疑問詞「どこで」が落ちていた。推定の「नास्ति」をやめて1973年版の形に戻した。趣旨は同じ</td></tr>
+  <tr id="k132"><td><a href="part9.html#u132">第9部 450</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">दुर्व्याय</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">दुर्न्याय</span></td><td>「悪い論法」。書名と奥書の趣旨に合う</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="tsuzuri" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">綴りの訂正（21か所）</h2></div>
+  <div class="tbl min"><table><thead><tr><th>段</th><th>直す前</th><th>直した後</th><th>理由</th></tr></thead><tbody>
+  <tr id="k8"><td><a href="part1.html#u8">第1部 387</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निरवपत, ततो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निरवपत्, ततो</span></td><td>語末の記号の脱落</td></tr>
+  <tr id="k9"><td><a href="part1.html#u9">第1部 387–389</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मार्छदि&#x27; त्यत्रादौ</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मार्छदि&#x27;त्यादौ</span></td><td>「…など」。त्र は余分</td></tr>
+  <tr id="k10"><td><a href="part1.html#u10">第1部 389</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">रनुवदितुं शक्यते</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">रनुवदितुं शक्यन्ते</span></td><td>主語「ヴェーダ」は複数</td></tr>
+  <tr><td><a href="part2.html#u12">第2部 389</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तद्वारक</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तद्द्वारक</span></td><td>「それを介した」（तद्＋द्वारक）</td></tr>
+  <tr id="k20"><td><a href="part2.html#u20">第2部 393</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषवद्वारा</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषद्वारा</span></td><td>「特定のものを通じて」。1973年版の正誤表による</td></tr>
+  <tr id="k21"><td><a href="part2.html#u21">第2部 393–394</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहियमाण</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंह्रियमाण</span></td><td>ra の脱落</td></tr>
+  <tr id="k43"><td><a href="part3.html#u43">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कर्मागत्वेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कर्मांगत्वेन</span></td><td>鼻音の点の脱落</td></tr>
+  <tr><td><a href="part3.html#u43">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कर्मागत्ववशेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कर्मांगत्ववशेन</span></td><td>鼻音の点の脱落</td></tr>
+  <tr id="k48"><td><a href="part4.html#u48">第4部 406–407</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">अव्यभिचारिक्रतु</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">अव्यभिचरितक्रतु</span></td><td>1973年版の正誤表による。意味は同じ</td></tr>
+  <tr id="k54"><td><a href="part4.html#u54">第4部 409</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वदैवत्यं वै, वासः</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वदैवत्यं वासः</span></td><td>二つめの वै は余分（1973年版の正誤表）</td></tr>
+  <tr><td><a href="part5.html#u66">第5部 415–417</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">दीर्घसोमे द्विरात्रादाविति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">दीर्घे सोमे द्विरात्रादाविति</span></td><td>同格複合語を二語に開いて示した形</td></tr>
+  <tr><td><a href="part5.html#u66">第5部 415–417</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मधिषवणफलयो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मधिषवणफलकयो</span></td><td>「圧搾板」。1973年版の正誤表による</td></tr>
+  <tr id="k72"><td><a href="part6.html#u72">第6部 419–421</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सौत्यानामह्रां</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सौत्यानामह्नां</span></td><td>「日々の」</td></tr>
+  <tr><td><a href="part6.html#u72">第6部 419–421</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वेषामह्रां</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वेषामह्नां</span></td><td>「日々の」</td></tr>
+  <tr id="k75"><td><a href="part6.html#u75">第6部 421</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संहियेत</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संह्रियेत</span></td><td>ra の脱落</td></tr>
+  <tr><td><a href="part6.html#u87">第6部 426–427</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्राबल्यमापद्येतेति, अनुवादस्यो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्राबल्यमापतेदित्यनुवादस्यो</span></td><td>2007年版の崩れた形を推定で直していたが、1973年版の形に改めた。意味は同じ</td></tr>
+  <tr id="k100"><td><a href="part7.html#u100">第7部 433</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सूत्रानुषंगेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सूत्रानुषंगेण</span></td><td>連声</td></tr>
+  <tr><td><a href="part7.html#u100">第7部 433</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">जतिलाद्य</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">जर्तिलाद्य</span></td><td>r の脱落</td></tr>
+  <tr><td><a href="part8.html#u103">第8部 433</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वङ्क्रीसंख्याप्रकाशनाय</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वङ्क्रीयत्ताप्रकाशनाय</span></td><td>2007年版の崩れた形を推定で直していたが、1973年版で「肋骨の数」（इयत्ता）と判明した</td></tr>
+  <tr><td><a href="part9.html#u123">第9部 443–445</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संस्थापशूनां च समानविध्य</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">संस्थापशूनां च सामानविध्य</span></td><td>両版とも「सामानविध्य」（規定が同じであること）。以前の訂正を取り消した</td></tr>
+  <tr id="k127"><td><a href="part9.html#u127">第9部 447</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">जैवालिना</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">जैवलिना</span></td><td>人名</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="nokoshi" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">違いはあるが、直さなかった箇所</h2></div>
+  <p>主なものを挙げます。</p>
+  <div class="tbl min"><table><thead><tr><th>段</th><th>このサイトの本文</th><th>1973年版</th><th>判断</th></tr></thead><tbody>
+  <tr><td><a href="part1.html#u8">第1部 387</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वरुणो वा एतम्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वरुणो वा एवम्</span></td><td>引用元の文脈では「彼を捕らえる」が合う</td></tr>
+  <tr><td><a href="part2.html#u15">第2部 391</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पृ.८५९</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पृ. ८४९</span></td><td>『タントラ・ヴァールッティカ』の頁。どちらが正しいか未確認</td></tr>
+  <tr><td><a href="part3.html#u28">第3部 396</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">व्याख्यानरूपत्वम्, तन्न ।</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">व्याख्यानरूपत्वम्,</span></td><td>「それは正しくない」の語。ないと文が切れないので残した</td></tr>
+  <tr><td><a href="part3.html#u36">第3部 399–401</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">याजुर्वेदिक</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">याजुर्वैदिक</span></td><td>綴りの違い。意味は同じ</td></tr>
+  <tr><td><a href="part4.html#u47">第4部 406</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पृ.९३९</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">९६९</span></td><td>『タントラ・ヴァールッティカ』の頁。どちらが正しいか未確認</td></tr>
+  <tr><td><a href="part4.html#u48">第4部 406–407</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निमित्तमिति न सिध्यति</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निमित्तमिति सिध्यति</span></td><td>両版とも否定がないが、「それが成り立っても」と続くので「न」を補ったままにした</td></tr>
+  <tr><td><a href="part6.html#u83">第6部 424–425</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कांस्यभोजिन्याय</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">कांस्यभोजनन्याय</span></td><td>同じ原則の名の別形</td></tr>
+  <tr><td><a href="part7.html#u92">第7部 428</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पुण्डरीकमेवमक्षिणी</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पुंडरीकमेवमस्याक्षिणी</span></td><td>「彼の」の有無。『チャーンドーギヤ・ウパニシャッド』1.6.7 の引用</td></tr>
+  <tr><td><a href="part7.html#u98">第7部 431</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">गवेधुका</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">गवीधुका</span></td><td>植物名の綴りの違い</td></tr>
+  <tr><td><a href="part8.html#u106">第8部 435</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वशीकरणसामर्थ्येन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">वशीकरणासामर्थ्येन</span></td><td>両版とも「力がないことによって」。ここはリクを讃える側なので「力によって」と読んだままにした</td></tr>
+  <tr><td><a href="part8.html#u113">第8部 438</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पारिप्लवं शंसती</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पारिप्लवे शंसंती</span></td><td>同じ引用が前の段では両版とも前者の形</td></tr>
+  <tr><td><a href="part9.html#u127">第9部 447</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तदन्यथानयने</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तदनन्यथानयने</span></td><td>「別様に読むなら」という文脈に合う方を残した</td></tr>
+  <tr><td><a href="part9.html#u131">第9部 449</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">बलाबलव्यत्ययो</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">बलाबलव्ययः</span></td><td>「強弱の逆転」という文脈に合う方を残した</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="ibun" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">1973年版の脚注にある異読</h2></div>
+  <p>1973年版の編者が脚注に記した別の読みから、対応する語がはっきりしているものを選びました。「旧刊本」は編者が<span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मु. पु.</span>（印刷本）、「ख本」は<span lang="sa" style="font-family:'Noto Serif Devanagari',serif">ख. पु.</span>と記すものです。ここに挙げた箇所では、このサイトの本文は脚注ではなく1973年版の本文の側と一致します。</p>
+  <div class="tbl min"><table><thead><tr><th>段</th><th>本文</th><th>脚注の異読</th><th>出どころ・備考</th></tr></thead><tbody>
+  <tr><td><a href="part1.html#u2">第1部 385</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वस्यैव</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">सर्वस्यापि</span></td><td>底本（आदर्श）</td></tr>
+  <tr><td><a href="part1.html#u4">第1部 385–386</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मन्त्रगीतिविशेषवाचकत्वेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">मन्त्रविशेषवाचकत्वेन</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part1.html#u9">第1部 387–389</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विभक्त्यैकरूप्येण</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विभक्त्यैक्यरूपेण</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part2.html#u17">第2部 391</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">ऋचमधीतवान्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">ऋग्वेदमधीतवान्</span></td><td>旧刊本。「リグ・ヴェーダを学んだ」。『タルカターンダヴァ』の例文「ऋग्वेदमधीमहे」に近い</td></tr>
+  <tr><td><a href="part3.html#u28">第3部 396</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विदेवनायाक्षम्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विदेवनाक्षम्</span></td><td>ख本</td></tr>
+  <tr><td><a href="part3.html#u30">第3部 396–399</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उन्मत्तकेलि</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उन्मत्तकोक्ति</span></td><td>旧刊本。「狂人の戯れ」に対して「狂人の言葉」</td></tr>
+  <tr><td><a href="part3.html#u30">第3部 396–399</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निर्दुष्टम्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निर्दोषम्</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part3.html#u40">第3部 401–403</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">धर्मान्यत्वेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">धर्मान्यत्वे</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part3.html#u45">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निमित्तत्वस्य दुर्वारतया</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">निमित्तत्वदुर्वारतया</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part3.html#u45">第3部 405</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषविहितत्वेन</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषविषयत्वेन</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part4.html#u54">第4部 409</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पृच्छामि</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">पृच्छसि</span></td><td>旧刊本。「私は尋ねる」に対して「汝は尋ねる」</td></tr>
+  <tr><td><a href="part4.html#u55">第4部 409–411</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">क्व विशेषे</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">क्वचिद्विशेषे</span></td><td>旧刊本。「どの特定のもの」に対して「どこかの特定のもの」</td></tr>
+  <tr><td><a href="part5.html#u62">第5部 413</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्रसूननियमोपादाने</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्रसूनोपादाने</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part5.html#u70">第5部 419</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहारगतयोः</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">उपसंहारानुगतयोः</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part5.html#u70">第5部 419</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">घृतसामान्यस्यापि</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">घृतसामान्येऽपि</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part6.html#u75">第6部 421</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विधिशेषोऽर्थवादमात्रम्</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विशेषार्थवादमात्रम्</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part7.html#u97">第7部 430–431</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">करणत्वान्यथानुपपत्त्या</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्रकरणत्वान्यथानुपपत्त्या</span></td><td>旧刊本</td></tr>
+  <tr><td><a href="part8.html#u103">第8部 433</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">प्राकृत</span></td><td>（語なし）</td><td>旧刊本</td></tr>
+  <tr><td><a href="part9.html#u121">第9部 442</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विध्यसंस्पर्शे</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">विधिसंस्पर्शे</span></td><td>ख本。否定がなく、意味が逆になる</td></tr>
+  <tr><td><a href="part9.html#u127">第9部 447</a></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">अनन्तत्वानुसारेण</span></td><td><span lang="sa" style="font-family:'Noto Serif Devanagari',serif">तत्त्वानुसारेण</span></td><td>旧刊本</td></tr>
+  </tbody></table></div>
+</section>
+<footer class="wrap">
+  <p><a href="index.html">『ウパクラマ・パラークラマ』の一覧</a>　｜　<a href="vyasatirtha.html">ヴィヤーサティールタの著作との対応</a></p>
+</footer>
+</main>
+
+</body>
+</html>
